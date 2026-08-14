@@ -1,6 +1,7 @@
 import express from 'express';
 import { existsSync } from 'fs';
 import path from 'path';
+import accessRouter from './routes/access.ts';
 import explainRouter from './routes/explain.ts';
 import importPythonRouter from './routes/import/python.ts';
 import dataRouter from './routes/data.ts';
@@ -16,6 +17,7 @@ const app = express();
 
 app.use(express.json());
 
+app.use('/api', accessRouter);
 app.use('/api', editNodesRouter);
 app.use('/api', answerAboutNodesRouter);
 app.use('/api', explainRouter);
